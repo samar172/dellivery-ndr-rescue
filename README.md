@@ -2,7 +2,7 @@
 
 When a courier cannot deliver a cash-on-delivery parcel, this agent messages the customer on a WhatsApp-style chat in English, Hindi, Hinglish or Tamil. It fixes the problem (new slot, corrected address, online payment, or a confirmed return) and writes the result to the transport system (TMS) exactly once. The ops desk sees every conversation and can take over.
 
-**Live app:** LIVE_URL_HERE
+**Live app:** link follows with the deployment
 **Read next:** [Discovery note](docs/discovery.md) · [Architecture](ARCHITECTURE.md)
 
 ## Try it in two minutes
