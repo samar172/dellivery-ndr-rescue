@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment: { NODE_ENV: production, PORT: 8080, DB_PATH: /app/data/ndr.db }
+    ports: ["127.0.0.1:8080:8080"] # put a TLS proxy (Caddy, nginx) in front
+    volumes: ["ndr-data:/app/data"]
+    restart: unless-stopped
+volumes: { ndr-data: {} }

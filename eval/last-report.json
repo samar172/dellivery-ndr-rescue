@@ -1,0 +1,28 @@
+{
+  "mode": "rules only",
+  "accuracy": "300/300 (100.0%)",
+  "byOutcome": {
+    "address_update": "55/55",
+    "close_politely": "20/20",
+    "no_promise": "17/17",
+    "no_reply": "21/21",
+    "opt_out": "15/15",
+    "prepaid": "31/31",
+    "reattempt": "97/97",
+    "redirect": "18/18",
+    "rto": "26/26"
+  },
+  "byLanguage": {
+    "en": "94/94",
+    "hi": "69/69",
+    "hinglish": "88/88",
+    "ta": "49/49"
+  },
+  "llm": {
+    "calls": 0,
+    "customerTurns": 499,
+    "costInr": 0
+  },
+  "costPerRescuedInr": 0.246,
+  "seconds": 0.232
+}
