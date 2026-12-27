@@ -131,4 +131,18 @@ export const HARD_CASES: HardCase[] = [
   { name: 'stop these messages', turns: ['Can you stop these messages'], writes: [['opt-out']] },
   { name: 'whatsapp nahi chahiye', turns: ['mujhe ye whatsapp nahi chahiye'], writes: [['opt-out']] },
   { name: 'phone was off is not STOP', turns: ['mera phone band tha, kal subah aana', 'haan'], writes: [slot('2026-12-29', 'morning')] },
+  // From the third batch, played on the live deployment.
+  { name: 'go ahead is a yes', reason: 'CUSTOMER_REFUSED', turns: ['cancel it', 'go ahead'], writes: [['rto']] },
+  { name: 'kar do is a yes', reason: 'COD_NOT_READY', turns: ['online pay karna hai', 'kar do'], writes: [['payment-mode']] },
+  { name: 'we moved to', reason: 'ADDRESS_ISSUE', turns: ['You have the old place. We moved to 12B Lake View Towers, Hosur Road, Bengaluru 560068 next to Forum Mall', 'yes'], writes: [['address', { line1: '12B Lake View Towers, Hosur Road', landmark: 'Forum Mall', pincode: '560068' }]] },
+];
+
+/** The rules must admit they are unsure here, so that the LLM reads the message. */
+export const NEEDS_LLM = [
+  'kal to shaadi me hu, uske agle din office se 6 baje tak aa jaunga tab bhej dena',
+  'I am in meetings all day tomorrow, but the day following that I am free once lunch is over',
+  'कल तो बाहर रहूँगा, उसके अगले दिन दफ़्तर से लौटकर शाम को मिलूँगा',
+  'நாளைக்கு ஊர்ல இல்ல, அதுக்கு அடுத்த நாள் காலைல வாங்க',
+  'if it is not raining tomorrow then evening, else the next day',
+  'kal ya parso shaam',
 ];

@@ -57,7 +57,7 @@ export const cityForPincode = (pin: string): string | null => PIN_CITY.find(([re
 
 /** Words people put before the actual address. */
 const INTRO =
-  /^(?:(?:sorry|ok|okay|yes|no|haan|hi|hello|actually|please|pls|kindly|my|the|mera|meri|new|full|complete|correct|right|sahi|actual|updated|naya|poora|मेरा|सही|पूरा|नया|என்|சரியான|புதிய|முழு)[\s,:-]+)*(?:(?:delivery\s+)?(?:address|addr|adress|pata|पता|एड्रेस|முகவரி|அட்ரஸ்)\s*(?:is|hai|ye hai|yeh hai|है|यह है|to|should be|:|-)*\s*|(?:it\s+is|it's|its|this is|i live (?:at|in)|i am at|deliver (?:it )?(?:to|at)|send (?:it )?to|change (?:it )?to|update (?:it )?to)\s+)?[:\s-]*/iu;
+  /^(?:(?:sorry|ok|okay|yes|no|haan|hi|hello|actually|please|pls|kindly|my|the|mera|meri|new|full|complete|correct|right|sahi|actual|updated|naya|poora|मेरा|सही|पूरा|नया|என்|சரியான|புதிய|முழு)[\s,:-]+)*(?:(?:delivery\s+)?(?:address|addr|adress|pata|पता|एड्रेस|முகவரி|அட்ரஸ்)\s*(?:is|hai|ye hai|yeh hai|है|यह है|to|should be|:|-)*\s*|(?:it\s+is|it's|its|this is|(?:we|i)(?: have|'ve)?(?: now| just)? (?:moved|shifted|live|stay|reside) (?:to|at|in)|i live (?:at|in)|i am at|deliver (?:it )?(?:to|at)|send (?:it )?to|change (?:it )?to|update (?:it )?to)\s+)?[:\s-]*/iu;
 const FILLER = /^(?:hai|h|है|is|please|pls|thanks|thank you|and|aur|और|only|india|ok|yes|dhanyavad)$/iu;
 const TRAILING = /\s+(?:hai|है|h|please|pls)$/iu;
 

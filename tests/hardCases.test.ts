@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HARD_CASES } from '../eval/hard_cases.js';
+import { HARD_CASES, NEEDS_LLM } from '../eval/hard_cases.js';
 import { type AgentState, type Deps, emptyCtx, handleMessage } from '../src/agent/engine.js';
 import { understandByRules } from '../src/agent/understand.js';
 import { istDate } from '../src/lib/time.js';
@@ -35,4 +35,8 @@ describe('hard cases, rules only', () => {
     if (c.status) expect(state.status, info).toBe(c.status);
     if (c.says) expect(last, info).toMatch(c.says);
   });
+});
+
+it.each(NEEDS_LLM)('rules hand over to the LLM: %s', (text) => {
+  expect(understandByRules(text, { today: istDate(NOW), collecting: 'when', hasPending: false }).confident).toBe(false);
 });

@@ -70,8 +70,8 @@ Personal data is replaced by [ADDRESS], [PINCODE], [PHONE], [NAME].
 
 Fields:
 - intent: the ONE thing they want now. cancel = does not want the parcel or did not order it. reschedule = gives a day or time. prepaid = wants to pay online. address = corrects the address. abuse = insults with no request. opt_out = wants no more messages at all. off_topic = unrelated to the delivery.
-- answer: yes/no only if they answer the confirmation question. "yes but evening" is yes plus slot=evening.
-- date: YYYY-MM-DD of the delivery day they WANT, never a day they ruled out or a past event ("kal" can mean yesterday or tomorrow; use the tense). Null if none.
+- answer: yes/no only if they answer the confirmation question. "yes but evening" is yes plus slot=evening. "go ahead", "kar do", "do it" are yes.
+- date: YYYY-MM-DD of the delivery day they WANT, never a day they ruled out or a past event ("kal" can mean yesterday or tomorrow; use the tense). Null if none. Resolve relative days step by step: "kal shaadi hai, uske agle din" = the day after tomorrow.
 - slot: morning (before 12), afternoon (12 to 4), evening (after 4). Null if none.
 - asks_discount: asks for a refund, discount, cashback, free delivery or a lower price.
 - not_ordered: says they did not place this order.

@@ -66,16 +66,19 @@ const NO = new Set(
 );
 const PADDING = new Set(
   ('it is its this that please pls plz do go ahead book thanks thank you sir madam bro bhai bhaiya hai h he hain kar karo kardo do de dijiye dena ' +
-    'ye yeh wo the a all details address time slot looks sounds to है हैं कर दो दीजिए करो यह बात धन्यवाद இது அது நன்றி உள்ளது இருக்கிறது செய்யுங்கள் ' +
+    'ye yeh wo the a all proceed details address time slot looks sounds to है हैं कर दो दीजिए करो यह बात धन्यवाद இது அது நன்றி உள்ளது இருக்கிறது செய்யுங்கள் ' +
     'பண்ணுங்க pannunga irukku absolutely').split(' '),
 );
-function yesNo(text: string): { answer: 'yes' | 'no' | null; pure: boolean } {
+/** "Kar do", "go ahead", "செய்யுங்கள்": a go-ahead when we have just asked for one, otherwise nothing. */
+const GO_AHEAD = new Set('ahead proceed kar karo kardo do dijiye book कर दो दीजिए करो செய்யுங்கள் பண்ணுங்க pannunga'.split(' '));
+function yesNo(text: string, hasPending: boolean): { answer: 'yes' | 'no' | null; pure: boolean } {
   const all = tokens(text);
   if (!all.length) return { answer: /👍|👌|✅|🙏/u.test(text) ? 'yes' : /👎|❌/u.test(text) ? 'no' : null, pure: true };
   const yes = all.some((t) => YES.has(t));
   const no = all.some((t) => NO.has(t));
   const pure = all.every((t) => YES.has(t) || NO.has(t) || PADDING.has(t));
-  if (pure) return { answer: no ? 'no' : yes ? 'yes' : null, pure: yes || no };
+  const goAhead = hasPending && pure && all.some((t) => GO_AHEAD.has(t));
+  if (pure) return { answer: no ? 'no' : yes || goAhead ? 'yes' : null, pure: yes || no || goAhead };
   // In a longer message only the first word counts: "yes but evening", "nahi, parso aao".
   const first = all[0]!;
   return { answer: YES.has(first) ? 'yes' : NO.has(first) ? 'no' : null, pure: false };
@@ -136,6 +139,15 @@ const WANTS = word(
     'chahiye|chaiye|(?:bhej|bhejo|de) (?:do|dena|dijiye)|le lunga|le lungi|lunga|aa jao|चाहिए|भेज दो|भेज दीजिए|भेजिए|आ जाइए|ले लूँगा|ले लूंगा|venum|venu(?:m)?|anuppunga|kondu vaanga',
 );
 const WANTS_TA = stem('வேண்டும்|வேணும்|அனுப்புங்கள்|வாருங்கள்|கொண்டு வா');
+/**
+ * A day in one of these is often not the day they want: "tomorrow I am out, the day after is fine",
+ * "kal shaadi hai, uske agle din". Rules cannot follow that, so the LLM reads it.
+ */
+const NOT_SIMPLE = word(
+  '(?:the )?(?:next|following|other) day|day following|agle din|agla din|dusre din|doosre din|uske baad|us(?:ke)? agle|busy|meetings?|out of (?:town|station)|i am out|away|free|available|if|unless|except|until|till|or|either|instead|whole day|all day|' +
+    'bahar|shaadi|shadi|gaon|agar|warna|jab|tab tak|chhutti|अगले दिन|दूसरे दिन|उसके बाद|बाहर|शादी|गाँव|गांव|अगर|वरना|जब|छुट्टी|adutha|oorla|leave la',
+);
+const NOT_SIMPLE_TA = stem('அடுத்த|அதுக்கு|அதற்கு|ஊர்ல|ஊரில்|வெளியூர்|வெளியே|கல்யாண|இருந்தால்|பிஸி|அல்லது');
 const GREETING = word('hi|hii+|hello|hey|namaste|namaskar|vanakkam|good (?:morning|afternoon|evening)|thanks|thank you|thankyou|thx|shukriya|dhanyavaad|dhanyavad|नमस्ते|नमस्कार|धन्यवाद|शुक्रिया|வணக்கம்|நன்றி|nandri');
 
 const QUESTIONS: [RegExp, QuestionTopic][] = [
@@ -147,7 +159,7 @@ const QUESTIONS: [RegExp, QuestionTopic][] = [
 
 export function understandByRules(raw: string, ctx: UnderstandContext): Understanding {
   const text = normalise(raw);
-  const yn = yesNo(text);
+  const yn = yesNo(text, ctx.hasPending);
   const base: Understanding = {
     intent: 'unknown', answer: yn.answer, date: null, slot: null, address: null, asksDiscount: false, notOrdered: false, question: null,
     // "Yes, correct" from a Hinglish speaker is not a request to switch to English.
@@ -180,9 +192,9 @@ export function understandByRules(raw: string, ctx: UnderstandContext): Understa
   if (cancels || (notWanted && !when.mentioned)) {
     return { ...found, intent: 'cancel', confident: short && !when.mentioned && !(isQuestion && !notOrdered) && !prepaid };
   }
-  if (prepaid) return { ...found, intent: 'prepaid', confident: short && !when.ambiguous };
+  if (prepaid) return { ...found, intent: 'prepaid', confident: short && !when.ambiguous && !(when.mentioned && (has(NOT_SIMPLE, rest) || has(NOT_SIMPLE_TA, rest))) };
   if (date || slot) {
-    const simple = short && !when.ambiguous && (Boolean(slot) || has(WANTS, rest) || has(WANTS_TA, rest) || tokens(text).length <= 5 || ctx.collecting === 'when');
+    const simple = tokens(text).length <= 14 && !when.ambiguous && !has(NOT_SIMPLE, rest) && !has(NOT_SIMPLE_TA, rest) && (Boolean(slot) || has(WANTS, rest) || has(WANTS_TA, rest) || tokens(text).length <= 5 || ctx.collecting === 'when');
     return { ...found, intent: 'reschedule', confident: simple && !isQuestion };
   }
   if (has(HUMAN, rest) || has(HUMAN_TA, rest)) return { ...found, intent: 'human', confident: short };

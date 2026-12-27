@@ -80,7 +80,7 @@ They use the same code as the customer chat. Only the TMS key differs, and each 
 
 | Command | What it checks |
 |---|---|
-| `npm test` | 149 tests. Includes 25 parallel bookings against a fake TMS that fails 25% of requests and loses 40% of write responses: every shipment is booked exactly once |
+| `npm test` | 158 tests. Includes 25 parallel bookings against a fake TMS that fails 25% of requests and loses 40% of write responses: every shipment is booked exactly once |
 | `npm run eval` | The 300 sample conversations, offline. Add `-- --llm` to include the LLM |
 | `npm run smoke -- https://your-app` | Eight customers through the test hooks against the real sandbox, then checks the TMS |
 
