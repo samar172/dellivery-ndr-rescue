@@ -49,6 +49,8 @@ export async function understand(
   return {
     u: {
       ...llm.fields,
+      date: llm.fields.date && llm.fields.date >= today ? llm.fields.date : null, // models sometimes invent a past date
+      answer: state.ctx.pending ? llm.fields.answer : null, // no open question, nothing to say yes to
       asksDiscount: llm.fields.asksDiscount || rules.asksDiscount, // either one is enough to refuse
       language: llm.fields.language ?? rules.language,
       address: null, confident: true, source: 'llm',

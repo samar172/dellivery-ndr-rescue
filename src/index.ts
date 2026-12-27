@@ -7,7 +7,7 @@ import { retryPendingWrites } from './services/outbox.js';
 import { Poller } from './services/poller.js';
 import { liveTenant } from './services/store.js';
 
-const server = createApp().listen(config.PORT, () => log.info('listening', { port: config.PORT }));
+const server = createApp().listen(config.PORT, config.HOST, () => log.info('listening', { port: config.PORT }));
 
 /** Repeats a job. The next run is planned after the last one ended, so slow runs never overlap. */
 function every(seconds: number, name: string, job: () => Promise<unknown> | unknown): void {

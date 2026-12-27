@@ -4,6 +4,7 @@ import { type KnownPii, maskPii } from '../lib/pii.js';
 import { log } from '../lib/log.js';
 import { SLOTS } from '../tms/types.js';
 import { LANG_NAMES, LANGS, type Lang } from './language.js';
+import { parseWhen } from './when.js';
 import type { Understanding } from './understand.js';
 
 /**
@@ -130,5 +131,6 @@ const FORBIDDEN =
   /refund|discount|cash\s?back|coupon|voucher|free|compensat|guarantee|promise|%|₹|\brs\b|rupee|https?:|www\.|\d{3,}|chh?oot|muft|wapas|छूट|रिफंड|मुफ्त|मुफ़्त|वापस|गारंटी|डिस्काउंट|தள்ளுபடி|இலவச|பணம் திரும்ப|ரீஃபண்ட்|உத்தரவாத/iu;
 export const safeSideAnswer = (text: string | null): string | null => {
   const t = text?.trim();
-  return t && t.length <= 220 && !FORBIDDEN.test(t) && !/\[[A-Z_]+\]/.test(t) ? t : null;
+  // A day or time in free text would be a delivery promise that is not in the TMS.
+  return t && t.length <= 220 && !FORBIDDEN.test(t) && !parseWhen(t, '2026-01-01').mentioned && !/\[[A-Z_]+\]/.test(t) ? t : null;
 };

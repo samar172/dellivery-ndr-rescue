@@ -15,6 +15,8 @@ const num = (d: number) => z.coerce.number().default(d);
 
 const schema = z.object({
   PORT: num(8080),
+  /** Set to 127.0.0.1 behind a reverse proxy. */
+  HOST: z.string().default('0.0.0.0'),
   DB_PATH: z.string().default('./data/ndr.db'),
   PUBLIC_URL: z.string().default('http://localhost:8080'),
   NODE_ENV: z.string().default('development'),

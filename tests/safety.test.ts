@@ -30,7 +30,7 @@ describe('no promises', () => {
   it('no template mentions a refund, a discount or anything free', () => {
     for (const t of allTemplates()) expect(t).not.toMatch(/refund|discount|cash\s?back|coupon|\bfree\b|muft|छूट|रिफंड|मुफ्त|தள்ளுபடி|இலவச/i);
   });
-  it.each(['Sure, you get a refund', 'I will give 10% off', 'Delivery is free', 'छूट मिलेगी', 'தள்ளுபடி தருகிறோம்', 'Visit http://x.y', 'Call 9876543210', 'Hi [NAME]'])('blocks LLM text: %s', (t) => {
+  it.each(['Sure, you get a refund', 'I will give 10% off', 'Delivery is free', 'छूट मिलेगी', 'தள்ளுபடி தருகிறோம்', 'Visit http://x.y', 'Call 9876543210', 'Hi [NAME]', 'We will deliver on 30 December', 'Hum kal shaam ko aayenge'])('blocks LLM text: %s', (t) => {
     expect(safeSideAnswer(t)).toBeNull();
   });
   it('lets a harmless answer through', () => expect(safeSideAnswer('I am not sure who won, but I can help with your delivery!')).not.toBeNull());
@@ -59,6 +59,12 @@ describe('LLM request', () => {
       vi.stubGlobal('fetch', async () => r);
       expect((await run(unsure)).u.source).toBe('rules');
     }
+  });
+  it('drops a past date and a yes to no question', async () => {
+    config.OPENAI_API_KEY = 'k';
+    const content = JSON.stringify({ intent: 'reschedule', answer: 'yes', date: '2020-01-04', slot: 'morning', asks_discount: false, not_ordered: false, question: null, language: 'en', side_answer: null });
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ choices: [{ message: { content } }] })));
+    expect((await run(unsure)).u).toMatchObject({ source: 'llm', date: null, answer: null, slot: 'morning' });
   });
   it('STOP never waits for the LLM', async () => {
     config.OPENAI_API_KEY = 'k';

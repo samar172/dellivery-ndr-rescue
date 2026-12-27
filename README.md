@@ -80,7 +80,7 @@ They use the same code as the customer chat. Only the TMS key differs, and each 
 
 | Command | What it checks |
 |---|---|
-| `npm test` | 146 tests. Includes 25 parallel bookings against a fake TMS that fails 25% of requests and loses 40% of write responses: every shipment is booked exactly once |
+| `npm test` | 149 tests. Includes 25 parallel bookings against a fake TMS that fails 25% of requests and loses 40% of write responses: every shipment is booked exactly once |
 | `npm run eval` | The 300 sample conversations, offline. Add `-- --llm` to include the LLM |
 | `npm run smoke -- https://your-app` | Eight customers through the test hooks against the real sandbox, then checks the TMS |
 
@@ -100,7 +100,7 @@ So expect roughly 5% of new wordings to be missed by the rules alone. The LLM is
 | Tool | Used for |
 |---|---|
 | Claude Code | Most of the code, tests and documents were written with Claude Code, working from the brief, the kick-off transcript and tests against the TMS sandbox |
-| OpenAI API | Used by the running app to read messages the rules are unsure about. It only gets masked text |
+| OpenAI GPT-4o (on Azure) | Used by the running app to read messages the rules are unsure about. It only gets masked text |
 
 Decisions that shaped the build, and what led to them:
 - **A new idempotency key for each decision, not each shipment.** A sandbox test showed that the TMS replays the first result for a known key, even when the request body is different.
