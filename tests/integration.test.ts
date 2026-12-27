@@ -28,7 +28,7 @@ beforeAll(async () => {
   base = `http://127.0.0.1:${(app.address() as AddressInfo).port}`;
 });
 afterAll(async () => { app.close(); await tms.stop(); });
-beforeEach(() => { tms.chaos = {}; tms.down = false; tms.limit = Infinity; tms.requests = []; });
+beforeEach(() => { tms.chaos = {}; tms.down = false; tms.delay = 0; tms.limit = Infinity; tms.requests = []; });
 
 const post = async (path: string, body: unknown, cookie = '') => {
   const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify(body) });
@@ -149,6 +149,7 @@ describe('eval hooks end to end', () => {
     const k = key();
     const t = tenantForKey(k, 'eval');
     const { saveNdr } = await import('../src/services/store.js');
+    tms.delay = 100;
     const starting = start('E7', k);
     while (!tms.requests.length) await new Promise((r) => setTimeout(r, 1)); // the start is now waiting for the TMS
     saveNdr(t.id, ndr);

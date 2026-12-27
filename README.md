@@ -3,6 +3,10 @@
 When a courier cannot deliver a cash-on-delivery parcel, this agent messages the customer on a WhatsApp-style chat in English, Hindi, Hinglish or Tamil. It fixes the problem (new slot, corrected address, online payment, or a confirmed return) and writes the result to the transport system (TMS) exactly once. The ops desk sees every conversation and can take over.
 
 **Live app:** https://ndr-rescue.98.70.37.83.nip.io
+| Customer chat | Ops console |
+|---|---|
+| <img src="docs/img/chat.png" alt="Customer chat in Hinglish" width="260"> | <img src="docs/img/console.png" alt="Ops console with conversation, live TMS state and timeline" width="620"> |
+
 **Read next:** [Discovery note](docs/discovery.md) · [Architecture](ARCHITECTURE.md)
 
 ## Try it in two minutes

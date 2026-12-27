@@ -15,6 +15,8 @@ export class FakeTms {
   chaos: Chaos = {};
   requests: { method: string; path: string; key: string | undefined }[] = [];
   down = false;
+  /** Milliseconds before each answer. */
+  delay = 0;
   limit = Infinity;
   private replay = new Map<string, string>();
   private server!: Server;
@@ -36,10 +38,11 @@ export class FakeTms {
     this.server = createServer((req, res) => {
       let raw = '';
       req.on('data', (d) => (raw += d));
-      req.on('end', () => {
+      req.on('end', async () => {
         const u = new URL(req.url!, 'http://x');
         const key = req.headers['idempotency-key'] as string | undefined;
         this.requests.push({ method: req.method!, path: u.pathname, key });
+        if (this.delay) await new Promise((r) => setTimeout(r, this.delay));
         const send = (status: number, body: unknown, headers = {}) => { res.writeHead(status, { 'content-type': 'application/json', ...headers }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
         const fail = (code: string, status = 422) => send(status, { error: { code, message: code } });
         if (this.requests.length > this.limit) { this.limit = Infinity; return send(429, { error: { code: 'RATE_LIMITED', message: '' } }, { 'retry-after': '1' }); }
