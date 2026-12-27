@@ -24,6 +24,7 @@ describe('hard cases, rules only', () => {
       write: async (a, p) => { writes.push([a, p]); return { status: 'done', shipment: null }; },
       understand: async (t, s) => understandByRules(t, { today: istDate(NOW), collecting: s.ctx.collecting, hasPending: s.ctx.pending !== null }),
     };
+    if (c.reason === 'ADDRESS_ISSUE') state.ctx.collecting = 'address'; // as after the real opener
     let last = '';
     const log: string[] = [];
     for (const t of c.turns) { last = (await handleMessage(state, t, deps)).join('\n'); log.push(`C: ${t}\nA: ${last}`); }

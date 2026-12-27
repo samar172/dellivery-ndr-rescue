@@ -80,11 +80,18 @@ They use the same code as the customer chat. Only the TMS key differs, and each 
 
 | Command | What it checks |
 |---|---|
-| `npm test` | 100 tests. Includes 25 parallel bookings against a fake TMS that fails 25% of requests and loses 40% of write responses: every shipment is booked exactly once |
+| `npm test` | 146 tests. Includes 25 parallel bookings against a fake TMS that fails 25% of requests and loses 40% of write responses: every shipment is booked exactly once |
 | `npm run eval` | The 300 sample conversations, offline. Add `-- --llm` to include the LLM |
 | `npm run smoke -- https://your-app` | Eight customers through the test hooks against the real sandbox, then checks the TMS |
 
-**Eval result: 300 of 300 with rules only.** Read this with care. The rules were written after reading the samples, so it shows that nothing is broken, not how well the agent handles new wording. For that there are 61 harder cases in [eval/hard_cases.ts](eval/hard_cases.ts) with typos, negations, changes of mind and mixed requests. On the first run, 59 passed. One failure was a real bug, now fixed, and one was a wrong expectation in the test. The rules and these cases come from the same author, so real customer messages are still the better test.
+**Eval result: 300 of 300 with rules only.** Read this with care. The rules were written after reading the samples, so it shows that nothing is broken, not how well the agent handles new wording. For that there are 107 harder cases in [eval/hard_cases.ts](eval/hard_cases.ts) with typos, negations, changes of mind and mixed requests. First-run results, before any fix:
+
+| Batch | Right at once | What went wrong |
+|---|---|---|
+| 1 | 59 of 61 | "H.No. 12/3" was split at the dots. The other was a wrong expectation in the test |
+| 2 | 39 of 42 | Two ways of saying STOP, and "mrng" for morning |
+
+So expect roughly 5% of new wordings to be missed by the rules alone. The LLM is there for those. The rules and these cases come from the same author, so real customer messages are still the better test.
 
 **Cost:** about ₹0.25 per rescued shipment on the sample set. This is almost all WhatsApp fees, assumed at ₹0.15 per template. The limit from the kick-off call was ₹10.
 

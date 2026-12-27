@@ -33,11 +33,11 @@ const DATE_NUMERIC = /(?<![\d/-])(\d{1,2})[/-](\d{1,2})(?:[/-]\d{2,4})?(?![\d/-]
 const DATE_ORDINAL = word('(\\d{1,2})(?:st|nd|rd|th)(?!\\s*(?:cross|main|floor|street|block|phase|lane|stage))|(\\d{1,2})\\s*(?:tarikh|tareekh|तारीख|தேதி)');
 
 const SLOT_WORDS: [RegExp, Slot][] = [
-  [word('morning|mornin|forenoon|subah|subeh|savere|सुबह|सवेरे|before noon'), 'morning'],
+  [word('morning|mornin|mrng|mng|forenoon|subah|subeh|savere|सुबह|सवेरे|before noon'), 'morning'],
   [stem('காலை|kaalai|kalai'), 'morning'],
-  [word('afternoon|noon|lunch time|dopahar|dopehar|dophar|duphar|दोपहर'), 'afternoon'],
+  [word('afternoon|aftrnoon|noon|lunch time|dopahar|dopehar|dophar|duphar|दोपहर'), 'afternoon'],
   [stem('மதியம்|மதிய|பிற்பகல்|madhiyam|mathiyam|madiyam'), 'afternoon'],
-  [word('evening|evng|eve|night|tonight|shaam|sham|shyam|raat|शाम|रात|after office'), 'evening'],
+  [word('evening|evng|evg|eve|night|tonight|shaam|sham|shyam|raat|शाम|रात|after office'), 'evening'],
   [stem('மாலை|சாயங்காலம்|இரவு|maalai|malai|saayangalam|sayangalam'), 'evening'],
 ];
 const CLOCK = /(?<![\d/-])(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?|baje|bje|बजे|மணி|o'?\s?clock)(?![\p{L}])/giu;

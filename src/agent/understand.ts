@@ -40,10 +40,13 @@ const STOP_COMMAND = /(?<![\p{L}])STOP(?![\p{L}])/u;
 const STOP_PHRASE = word(
   "stop (?:it|this|now|please|pls|messaging|messages?|msgs?|texting|texts?|sending|contacting|whatsapp|bhejna|karo|kar do|calling)|(?:please|pls|plz) stop|unsubscribe|opt\\s?-?out|" +
     "(?:don'?t|dont|do not|never) (?:message|msg|text|contact|whatsapp|send (?:me )?(?:any )?(?:more )?(?:messages?|msgs?|texts?))(?: me)?|remove my number|" +
+    '(?:stop|quit|end) (?:all |the |your |these |all these |those )?(?:messages?|msgs?|texts?|spam)|no more (?:messages?|msgs?|texts?)|' +
+    'band kar(?:o|do| do| dijiye|iye)(?: \\S+){0,2} (?:messages?|msgs?|sms|whatsapp)|(?:messages?|msgs?|sms|whatsapp)(?: \\S+){0,2} (?:band kar\\S*|mat (?:karo|bhejo|bhejna|karna)|nahi chahiye)|' +
+    'बंद कर\\S*(?: \\S+){0,2} (?:मैसेज|मेसेज|संदेश)|(?:मैसेज|मेसेज|संदेश) नहीं चाहिए|' +
     "(?:message|msg|messages|sms|whatsapp)(?: karna| bhejna)? (?:mat|band)(?: karo| bhejo| kar do| karna)?|(?:mat|na) (?:message|msg) (?:karo|bhejo)|स्टॉप|" +
     '(?:मैसेज|मेसेज|संदेश|मैसेज करना|मैसेज भेजना|संदेश भेजना) (?:मत|बंद|न)[^,.।]*|ஸ்டாப்',
 );
-const STOP_TAMIL = stem('(?:மெசேஜ்|செய்தி|மெசேஜ|செய்திகள்)\\s*(?:அனுப்பாதீ|அனுப்ப வேண்டாம்|அனுப்பாதே|வேண்டாம்)|நிறுத்துங்கள்|நிறுத்து|message (?:anuppa|pannaa?)(?:dh|th)');
+const STOP_TAMIL = stem('(?:மெசேஜ்|செய்தி|மெசேஜ|செய்திகள்)\\s*(?:அனுப்பாதீ|அனுப்ப வேண்டாம்|அனுப்பாதே|பண்ணாதீ|பண்ண வேண்டாம்|பண்ணாதே|போடாதீ|வேண்டாம்)|நிறுத்துங்கள்|நிறுத்து|message (?:anuppa|pannaa?)(?:dh|th)');
 function isStop(text: string): boolean {
   if (/\bbus\s*stop\b/i.test(text)) return false;
   if (/^\W*stop\W*$/i.test(text)) return true;

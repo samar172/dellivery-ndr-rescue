@@ -34,7 +34,7 @@ export function getMetrics(source?: string) {
 
   const group = (col: 'outcome' | 'language' | 'reason_code' | 'source' | 'status') =>
     db.prepare(
-      `SELECT ${col === 'reason_code' ? 's.reason_code' : 'c.' + col} AS key, COUNT(*) AS total, SUM(c.first_reply_at IS NOT NULL) AS replied, SUM(c.outcome IN ${RESCUED}) AS rescued
+      `SELECT ${col === 'reason_code' ? 's.reason_code' : 'c.' + col} AS key, COUNT(*) AS total, SUM(c.first_reply_at IS NOT NULL) AS replied, COALESCE(SUM(c.outcome IN ${RESCUED}), 0) AS rescued
        FROM conversations c JOIN shipments s ON s.tenant_id = c.tenant_id AND s.awb = c.awb ${source ? 'WHERE c.source = @source' : ''}
        GROUP BY 1 ORDER BY 2 DESC`,
     ).all(p);
