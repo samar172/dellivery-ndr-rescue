@@ -125,8 +125,8 @@ const HUMAN = word(
 const HUMAN_TA = stem('மனிதர்|அழைக்கவும்|கால் பண்ணுங்க|மேலாளர்|பேச வேண்டும்');
 const ABUSE = word(
   "idiots?|useless|stupid|dumb|morons?|fools?|go to hell|to hell|worst|pathetic|bloody|fuck\\w*|f\\*+k?|shit|bullshit|bastards?|asshole|bitch|crap|nonsense|shut up|get lost|leave me alone|wasting my time|waste of time|" +
-    'bekaar|bekar|bakwas|bakwaas|pagal|paagal|chutiy\\w*|madarchod|bhenchod|behenchod|bhosdi\\w*|gandu|gaand|saale?|sala|kutte?|kutta|kamine|kamina|haramkhor|harami|bewakoof ho|nikamm\\w*|ullu|dimaa?g mat[^,.]*|pareshan mat[^,.]*|tang mat[^,.]*|baar baar (?:message|msg|call)[^,.]*|' +
-    'बेकार|पागल|साले|साला|कुत्ते|कमीने|हरामी|चूतिया|चूतिये|मादरचोद|बहनचोद|भोसड़ी\\S*|मूर्ख|बेवकूफ|बकवास|घटिया|परेशान मत[^,.।]*|दिमाग मत[^,.।]*|loosu|naaye|poda|punda\\S*|otha',
+    'bekaar|bekar|bakwas|bakwaas|pagal|paagal|chutiy\\w*|madarchod|bhenchod|behenchod|bhosdi\\w*|gandu|gaand|saale?|sala|kutte?|kutta|kamine|kamina|haramkhor|harami|bewakoof ho|nikamm\\w*|ullu|dimaa?g mat[^,.]*|pareshan mat[^,.]*|tang (?:mat|kar)[^,.]*|dimaa?g kharab[^,.]*|baar baar (?:message|msg|call)[^,.]*|' +
+    'बेकार|पागल|साले|साला|कुत्ते|कमीने|हरामी|चूतिया|चूतिये|मादरचोद|बहनचोद|भोसड़ी\\S*|मूर्ख|बेवकूफ|बकवास|घटिया|परेशान मत[^,.।]*|दिमाग (?:मत|खराब|ख़राब)[^,.।]*|तंग (?:मत|कर)[^,.।]*|loosu|naaye|poda|punda\\S*|otha',
 );
 const ABUSE_TA = stem('பயனற்ற|முட்டாள்|தொல்லை|லூசு|நாயே|மோசமான|கேவல|பைத்திய|போடா|உதவாக்கரை');
 const OFF_TOPIC = word(

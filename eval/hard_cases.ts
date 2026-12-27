@@ -135,6 +135,9 @@ export const HARD_CASES: HardCase[] = [
   { name: 'go ahead is a yes', reason: 'CUSTOMER_REFUSED', turns: ['cancel it', 'go ahead'], writes: [['rto']] },
   { name: 'kar do is a yes', reason: 'COD_NOT_READY', turns: ['online pay karna hai', 'kar do'], writes: [['payment-mode']] },
   { name: 'we moved to', reason: 'ADDRESS_ISSUE', turns: ['You have the old place. We moved to 12B Lake View Towers, Hosur Road, Bengaluru 560068 next to Forum Mall', 'yes'], writes: [['address', { line1: '12B Lake View Towers, Hosur Road', landmark: 'Forum Mall', pincode: '560068' }]] },
+  // From the fourth batch.
+  { name: 'label before the address', reason: 'ADDRESS_ISSUE', turns: ['Correct one: Door No. 8-2-293/82, Road No 36, Jubilee Hills, Hyderabad - 500033. Landmark is Peddamma Temple', 'yes'], writes: [['address', { line1: 'Door No. 8-2-293/82, Road No 36, Jubilee Hills', landmark: 'Peddamma Temple', pincode: '500033' }]] },
+  { name: 'annoyed is not STOP', turns: ['आप लोग बार बार तंग कर रहे हो, दिमाग खराब कर दिया'], writes: [], status: 'closed' },
 ];
 
 /** The rules must admit they are unsure here, so that the LLM reads the message. */

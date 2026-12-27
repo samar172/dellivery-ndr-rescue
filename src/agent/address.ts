@@ -132,7 +132,8 @@ export function parseAddress(raw: string, expecting = false): AddressParts | nul
     }
 
     const parts: string[] = [];
-    for (const segment of body.replace(INTRO, '').split(SEGMENT_END)) {
+    // "Correct one: Door No. 8" - a label without digits before a colon is not address.
+    for (const segment of body.replace(/^[^\d,:]{1,40}:\s*/, '').replace(INTRO, '').split(SEGMENT_END)) {
       const s = tidy(segment.replace(INTRO, ''));
       if (!s || FILLER.test(s)) continue;
       const city = CITIES.find(([re]) => re.test(s))?.[1];
