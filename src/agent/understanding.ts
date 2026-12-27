@@ -12,6 +12,10 @@ export interface Trace { source: 'rules' | 'llm'; intent: string; sentToLlm: str
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+/** What the console shows: "yes" says more than "unknown". */
+const label = (u: Pick<Understanding, 'intent' | 'answer' | 'asksDiscount'>): string =>
+  u.asksDiscount && ['question', 'unknown'].includes(u.intent) ? 'asks for money off' : u.intent === 'unknown' && u.answer ? u.answer : u.intent;
+
 /** The pending question without personal data. */
 function describe(p: Pending | null): string | null {
   if (!p) return null;
@@ -31,7 +35,7 @@ export async function understand(
 ): Promise<{ u: Understanding; trace: Trace }> {
   const today = istDate(c.now);
   const rules = understandByRules(text, { today, collecting: state.ctx.collecting, hasPending: state.ctx.pending !== null });
-  const fromRules = { u: rules, trace: { source: 'rules' as const, intent: rules.intent, sentToLlm: null, ms: 0 } };
+  const fromRules = { u: rules, trace: { source: 'rules' as const, intent: label(rules), sentToLlm: null, ms: 0 } };
   if (rules.confident || !llmEnabled()) return fromRules;
 
   const draft = state.ctx.pending?.kind === 'address' ? state.ctx.pending.address : state.ctx.draft.address;
@@ -55,7 +59,7 @@ export async function understand(
       language: llm.fields.language ?? rules.language,
       address: null, confident: true, source: 'llm',
     },
-    trace: { source: 'llm', intent: llm.fields.intent, sentToLlm: llm.maskedInput, ms: llm.ms },
+    trace: { source: 'llm', intent: label(llm.fields), sentToLlm: llm.maskedInput, ms: llm.ms },
   };
 }
 

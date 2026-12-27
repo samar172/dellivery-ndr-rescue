@@ -144,6 +144,20 @@ describe('eval hooks end to end', () => {
     expect(getMessages(a.conversation_id)).toHaveLength(1);
   });
 
+  it('greets once when the webhook arrives while the demo or test hook is starting', async () => {
+    const ndr = tms.add('E7');
+    const k = key();
+    const t = tenantForKey(k, 'eval');
+    const { saveNdr } = await import('../src/services/store.js');
+    const starting = start('E7', k);
+    while (!tms.requests.length) await new Promise((r) => setTimeout(r, 1)); // the start is now waiting for the TMS
+    saveNdr(t.id, ndr);
+    const fromWebhook = contactNewNdr(t, ndr, 'webhook')!;
+    expect((await starting).conversation_id).toBe(fromWebhook.id);
+    const { total } = db.prepare("SELECT COUNT(*) AS total FROM conversations WHERE awb = 'E7'").get() as { total: number };
+    expect(total).toBe(1);
+  });
+
   it('checks the pincode before writing the address', async () => {
     tms.add('E6', { reason_code: 'ADDRESS_ISSUE', courier_remark: 'Address incomplete, house number missing' });
     const c = await start('E6', key());

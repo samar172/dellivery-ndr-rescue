@@ -51,11 +51,17 @@ function open(tenant: Tenant, ndr: NdrEvent, source: Source, known: Partial<Agen
 /** Eval hook and demo: reads the NDR and the current shipment state from the TMS first. */
 export function startConversation(tenant: Tenant, awb: string, source: Source): Promise<ConversationRow> {
   return withLock(`start:${tenant.id}:${awb}`, async () => {
-    const existing = latestConversation(tenant.id, awb);
     // A retried start request must not greet the customer twice.
-    if (existing && !existing.last_customer_at && existing.status === 'awaiting_customer') return existing;
+    const waiting = () => {
+      const c = latestConversation(tenant.id, awb);
+      return c && !c.last_customer_at && c.status === 'awaiting_customer' ? c : null;
+    };
+    const before = waiting();
+    if (before) return before;
     const [ndr, shipment] = await Promise.all([tenant.client.getNdr(awb), tenant.client.getShipment(awb)]);
     if (!ndr) throw new NotFound(`No NDR for ${awb}`);
+    const meanwhile = waiting(); // the webhook or the poller may have opened it while we asked the TMS
+    if (meanwhile) return meanwhile;
     saveNdr(tenant.id, { ...ndr, address: shipment.address });
     if (shipment.opted_out) setShipmentOptedOut(tenant.id, awb);
     return open(tenant, { ...ndr, address: shipment.address }, source, { booked: shipment.next_attempt, prepaid: shipment.payment_mode.startsWith('PREPAID') });
